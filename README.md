@@ -1,5 +1,5 @@
-# Shark Tank vs. the Crowd
-## Predicting Kickstarter campaign success at launch
+# Shark Tank Vs. The Crowd
+## Predicting Kickstarter Campaign Success At Launch
 
 **Boston University Questrom School of Business | BA810: Supervised Machine Learning | Fall 2026**
 
@@ -7,7 +7,7 @@ Can we estimate the probability that a crowdfunding campaign reaches its goal be
 
 This team project uses historical Kickstarter data to evaluate classification and regression models with a strict launch-day information boundary. The business objective is decision support for campaign creators, crowdfunding platforms and investors, not a promise of future funding.
 
-### Project at a glance
+### Project At A Glance
 
 | Metric | Result |
 |---|---:|
@@ -23,7 +23,7 @@ This team project uses historical Kickstarter data to evaluate classification an
 
 **Main takeaway:** launch-day information provides a useful ranking of likely successes, but the tested funding amount forecasts are not reliable enough to promise dollar outcomes.
 
-### Explore the project
+### Explore The Project
 
 - [Original completed Google Colab notebook (with recorded outputs)](https://colab.research.google.com/drive/18BITs9FToBJ0CZBDDw4ToNm7Dgdq0uIw)
 - [Portable portfolio notebook](notebooks/kickstarter_success_prediction.ipynb)
@@ -33,7 +33,7 @@ This team project uses historical Kickstarter data to evaluate classification an
 - [Detailed results and decision implications](docs/results.md)
 - [Dataset: Kickstarter Projects (Mouillé, 2018)](https://www.kaggle.com/datasets/kemical/kickstarter-projects)
 
-### The business problem
+### The Business Problem
 
 Kickstarter campaigns follow an all-or-nothing funding model. A creator who sets an unrealistically high goal risks receiving no funds, while choosing too low a goal may fail to cover delivery costs. A model can help prioritize early review and identify campaigns that may need support, provided its limitations and false-positive/false-negative costs are understood.
 
@@ -42,7 +42,7 @@ We studied two questions:
 1. **Classification:** will a campaign meet or exceed its funding goal?
 2. **Funding forecast:** can probability of success and a predicted funding multiple produce an accurate estimate of expected dollars?
 
-### Data and features
+### Data And Features
 
 The dataset contains 15 original columns. We restricted the model to information knowable at launch:
 
@@ -55,7 +55,7 @@ End-of-campaign pledged amounts, backers, state and realized USD conversions are
 
 The original data has 22 countries and 14 currencies, but approximately 79% of development campaigns were US-based.
 
-### Modeling workflow
+### Modeling Workflow
 
 1. Retain only successful and failed campaigns; sort IDs and stratify the random split by outcome.
 2. Reserve 20% for testing; use the development partition for all modeling and tuning.
@@ -65,7 +65,7 @@ The original data has 22 countries and 14 currencies, but approximately 79% of d
 6. Select the final model and cutoff before evaluating the untouched test set.
 7. Evaluate classification and funding forecasts separately; interpret the business costs of errors.
 
-### Classification results
+### Classification Results
 
 The following comparisons use the same 50,000 development campaigns; these are rounded cross-validation ROC AUC scores, not final-test results.
 
@@ -84,7 +84,7 @@ Support Vector Classifiers were evaluated on a smaller sample due to runtime, so
 
 ROC AUC captures ranking: a value of 0.75 means the model ranks a randomly selected successful campaign above a randomly selected failed campaign approximately 75% of the time. This is not the same as 75% accuracy. Our final test accuracy was 69.1%, compared with an always-fail baseline of about 59.6%.
 
-### Funding forecasts
+### Funding Forecasts
 
 We compared approaches based on expected funding = probability of success × funding goal × funding multiple.
 
@@ -96,14 +96,14 @@ We compared approaches based on expected funding = probability of success × fun
 
 All three approaches had negative R² on the evaluated validation set, performing worse than a mean-based predictor in squared-error terms. The Random Forest improved estimates of the funding ratio yet amplified errors when applied to large goals. This is why a model should be evaluated in the units of the actual business decision.
 
-### Practical interpretation
+### Practical Interpretation
 
 - The funding goal was the strongest controllable predictor in the models; larger goals were associated with a lower probability of reaching them.
 - Category matters. Historical campaigns asking $5,000–$10,000 succeeded 53.3% of the time in Music versus 31.1% in Publishing.
 - Threshold choice matters: ranking performance alone does not prescribe when to flag a campaign. A platform offering coaching may accept more false alarms to capture more viable campaigns.
 - A creator should start with the minimum budget that realistically delivers the project, not a model-generated funding promise.
 
-### My contribution: Dhruv Thakkar
+### My Contribution: Dhruv Thakkar
 
 My work focused on three sections of the team notebook:
 
@@ -113,7 +113,7 @@ My work focused on three sections of the team notebook:
 
 The project connects my professional background in insurance and risk advisory to model evaluation, evidence-based decisions and communicating uncertainty.
 
-### Reproduce the work
+### Reproduce The Work
 
 The original notebook is a shared, completed course artifact. The portfolio copy retains the modeling logic and authorship, removes saved cell outputs and private course links, and replaces team Drive split exports with local CSV exports. It is not a newly benchmarked run.
 
@@ -139,7 +139,7 @@ For quick review, use the original Colab notebook and the presentation above. Ex
 - Dollar errors are strongly influenced by outliers; all tested dollar forecasts had negative R².
 - Pledges and all-or-nothing expected amounts are not net cash received after fees or payment failures.
 
-### Team and sources
+### Team And Sources
 
 Original team: **Adrian Marcell, Ruining Shan, Omar Tawfik and Dhruv Thakkar** (BA810 Team B1-06). See the notebook's contribution statement and AI-use disclosure for details of each person's work. This is a personal portfolio presentation of collaborative academic work, not a solo project.
 

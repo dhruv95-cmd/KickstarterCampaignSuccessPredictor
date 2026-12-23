@@ -1,10 +1,10 @@
-# Methodology and reproducibility
+# Methodology And Reproducibility
 
-## Outcome and partitions
+## Outcome And Partitions
 
 Define success as a completed campaign labeled successful (goal reached); failed campaigns are the negative class. Exclude canceled, live, suspended and unresolved rows. Use the original random seed 810 with a stratified 80/20 random split: 265,340 development and 66,335 reserved test rows before consistency checks. The final cleaned sample contains 265,332 development and 66,332 test rows. The team also compared models trained on historical 2009–2016 observations with 2017 validation observations, using matched development-only random validation size rather than treating the temporal holdout as the final test.
 
-## Feature engineering and leakage
+## Feature Engineering And Leakage
 
 - Outcomes: remove inconsistent state/pledge/goal records and duplicate IDs; check that post-outcome columns cannot enter the feature matrix.
 - Funding and location: check positivity and currency consistency, flag extreme goals, log-transform the local-currency goal, and map broken country codes to Unknown.
@@ -22,6 +22,6 @@ The final model is Histogram Gradient Boosting without class weights, with cutof
 
 Fit funding-multiple models on successful campaigns; compare Linear Regression, Ridge, Lasso and Random Forest against a 1.17x fixed benchmark. Compare downstream dollar forecasts on a common validation set: P(success) × goal with no multiplier, fixed multiplier, and predicted multiplier. Evaluate RMSE and R² in dollar units. Multiplicative error scales with large funding goals; tiny goals can create extreme target ratios.
 
-## Reproduction boundaries
+## Reproduction Boundaries
 
 The portfolio notebook is adapted from the original team's completed Colab notebook. Code that saved split IDs to team Drive now writes local CSVs; private instructional links and stored outputs are removed. The original notebook preserves historical output and attribution. Install requirements first, then run the notebook from top to bottom. The complete run has not been rerun during the portfolio packaging, and environment dependencies are listed without invented historical version pins.
