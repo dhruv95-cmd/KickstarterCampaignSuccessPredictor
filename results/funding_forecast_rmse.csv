@@ -1,0 +1,4 @@
+forecast,validation_rmse_usd
+No multiplier,104457
+Fixed 1.17x multiplier,106627
+Random Forest multiplier,269264

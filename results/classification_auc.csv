@@ -1,0 +1,9 @@
+model,development_cross_validation_roc_auc
+Histogram Gradient Boosting,0.748
+Logistic Regression,0.727
+Random Forest,0.711
+Decision Tree,0.688
+Gaussian Naive Bayes,0.656
+Goal-only Logistic Regression,0.630
+K-Nearest Neighbors (k=5),0.629
+Always predict failure,0.500
